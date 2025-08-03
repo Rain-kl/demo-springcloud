@@ -1,6 +1,7 @@
 package com.ryan.order.controller;
 
 import com.ryan.order.OrderVo;
+import com.ryan.order.feign.ProductFeignClient;
 import com.ryan.order.properties.OrderProperties;
 import com.ryan.product.ProductVO;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,13 +24,15 @@ public class OrderController {
     @Autowired
     OrderProperties orderProperties;
 
+    @Autowired
+    ProductFeignClient productFeignClient;
+
 
     @GetMapping("/order")
-    public OrderVo createOrderAnnotation(String productId) {
+    public OrderVo createOrderAnnotation(Long productId) {
         // This method would typically handle order creation logic
         // For now, it is just a placeholder
-        String url = "http://server-product/product";
-        ProductVO forObject = restTemplate.getForObject(url, ProductVO.class);
+        ProductVO forObject = productFeignClient.getProduct(productId);
 
         return new OrderVo(
                 1L, // Order ID
