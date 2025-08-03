@@ -18,13 +18,13 @@ public class OrderController {
     @Autowired
     RestTemplate restTemplate;
 
+
     @GetMapping("/order")
-    public OrderVo createOrder(String productId) {
+    public OrderVo createOrderAnnotation(String productId) {
         // This method would typically handle order creation logic
         // For now, it is just a placeholder
-        ServiceInstance choose = loadBalancerClient.choose("server-product");
-        ProductVO forObject = restTemplate.getForObject("http://" + choose.getHost() + ":" + choose.getPort() + "/product", ProductVO.class);
-
+        String url = "http://server-product/product";
+        ProductVO forObject = restTemplate.getForObject(url, ProductVO.class);
 
         return new OrderVo(
                 1L, // Order ID
@@ -34,4 +34,22 @@ public class OrderController {
         );
 
     }
+//
+//    @GetMapping("/ordera")
+//    public OrderVo createOrder(String productId) {
+//        // This method would typically handle order creation logic
+//        // For now, it is just a placeholder
+//        ServiceInstance choose = loadBalancerClient.choose("server-product");
+//        ProductVO forObject = restTemplate.getForObject("http://" + choose.getHost() + ":" + choose.getPort() + "/product", ProductVO.class);
+//
+//
+//        return new OrderVo(
+//                1L, // Order ID
+//                123L, // User ID
+//                forObject,
+//                99.99 // Total Price
+//        );
+//
+//    }
+
 }
