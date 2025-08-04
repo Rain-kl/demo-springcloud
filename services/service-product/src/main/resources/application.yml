@@ -6,5 +6,9 @@ spring:
       config:
         import-check:
           enabled: false  #如果用不到配置中心, 可以关闭这个功能防止启动报错
+    sentinel:
+      transport:
+        dashboard: localhost:8080
+      eager: true
 server:
   port: 9000

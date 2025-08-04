@@ -3,7 +3,7 @@ package com.ryan.order.controller;
 import com.ryan.order.OrderVo;
 import com.ryan.order.feign.ProductFeignClient;
 import com.ryan.order.properties.OrderProperties;
-import com.ryan.product.ProductVO;
+import com.ryan.order.service.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.client.loadbalancer.LoadBalancerClient;
 import org.springframework.cloud.context.config.annotation.RefreshScope;
@@ -27,20 +27,13 @@ public class OrderController {
     @Autowired
     ProductFeignClient productFeignClient;
 
+    @Autowired
+    OrderService orderService;
+
 
     @GetMapping("/order")
     public OrderVo createOrderAnnotation(Long productId) {
-        // This method would typically handle order creation logic
-        // For now, it is just a placeholder
-        ProductVO forObject = productFeignClient.getProduct(productId);
-
-        return new OrderVo(
-                1L, // Order ID
-                123L, // User ID
-                forObject,
-                99.99 // Total Price
-        );
-
+        return orderService.createOrderAnnotation(productId);
     }
 
     @GetMapping("/config")
