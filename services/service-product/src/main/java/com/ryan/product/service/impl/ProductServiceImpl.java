@@ -1,9 +1,12 @@
 package com.ryan.product.service.impl;
 
 import com.ryan.product.ProductVO;
-import com.ryan.product.service.ProductService;
+
+import com.ryan.service.ProductService;
+import org.apache.dubbo.config.annotation.DubboService;
 import org.springframework.stereotype.Service;
 
+@DubboService
 @Service
 public class ProductServiceImpl implements ProductService {
     @Override

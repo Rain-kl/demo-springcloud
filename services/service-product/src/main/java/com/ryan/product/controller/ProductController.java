@@ -1,7 +1,7 @@
 package com.ryan.product.controller;
 
 import com.ryan.product.ProductVO;
-import com.ryan.product.service.ProductService;
+import com.ryan.service.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;

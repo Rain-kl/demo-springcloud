@@ -12,3 +12,32 @@ spring:
       eager: true
 server:
   port: 9000
+
+dubbo:
+  registry:
+    address: nacos://127.0.0.1:8848
+    # This will enable application-level service discovery only (the recommended service discovery method for Dubbo3).
+    # For users upgrading from Dubbo2.x, please set the value to 'all' for smooth migration.
+    register-mode: instance
+  protocol:
+    name: dubbo
+    port: 20880
+  application:
+    name: service-product
+    logger: slf4j
+
+#  scan:
+#    base-packages: com.ryan.product.service
+#  consumer:
+#    timeout: 3000
+#    retries: 2
+
+#
+## Dubbo配置
+#dubbo:
+#
+#  scan:
+#    base-packages: com.example.provider.service
+#  consumer:
+#    timeout: 3000
+#    retries: 2

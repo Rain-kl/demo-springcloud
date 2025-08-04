@@ -1,4 +1,4 @@
-package com.ryan.product.service;
+package com.ryan.service;
 
 import com.ryan.product.ProductVO;
 

@@ -14,6 +14,12 @@ spring:
 server:
   port: 8000
 
-feign:
-  sentinel:
-    enabled: true
+dubbo:
+  application:
+    name: service-order
+  registry:
+    address: nacos://127.0.0.1:8848
+  consumer:
+    timeout: 3000
+    retries: 2
+    check: false
