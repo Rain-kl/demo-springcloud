@@ -1,5 +1,7 @@
 package com.ryan.order.service;
 
+import com.alibaba.csp.sentinel.Entry;
+import com.alibaba.csp.sentinel.SphU;
 import com.alibaba.csp.sentinel.annotation.SentinelResource;
 import com.alibaba.csp.sentinel.slots.block.BlockException;
 import com.ryan.order.OrderVo;
@@ -18,8 +20,19 @@ public class OrderService {
     public OrderVo createOrderAnnotation(Long productId) {
         // This method would typically handle order creation logic
         // For now, it is just a placeholder
-        ProductVO forObject = productFeignClient.getProduct(productId);
-
+        ProductVO forObject;
+        Entry entry = null;
+        try {
+            entry = SphU.entry("remote call");
+            forObject = productFeignClient.getProduct(productId);
+        } catch (BlockException e) {
+            System.out.println("Blocked by Sentinel: " + e.getMessage());
+            throw new RuntimeException("Blocked by Sentinel: " + e.getMessage(), e);
+        } finally {
+            if (entry != null) {
+                entry.exit();
+            }
+        }
         return new OrderVo(
                 1L, // Order ID
                 123L, // User ID
