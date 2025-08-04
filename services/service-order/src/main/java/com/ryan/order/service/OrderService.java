@@ -33,24 +33,16 @@ public class OrderService {
                 entry.exit();
             }
         }
-        return new OrderVo(
-                1L, // Order ID
-                123L, // User ID
-                forObject,
-                99.99 // Total Price
-        );
-
+        return new OrderVo(1L, 123L, forObject, 99.99);
     }
 
     public OrderVo createOrderBlockHandler(Long productId, BlockException e) {
-        return
-                new OrderVo(
-                        null, // Order ID
-                        null, // User ID
-                        null, // ProductVO
-                        0.0 // Total Price
-                );
+        return new OrderVo(null, null, null, 0.0);
 
+    }
+
+    public OrderVo createOrderFallback(Long productId, Throwable e) {
+        return new OrderVo(null, null, null, 0.0);
     }
 
 }
